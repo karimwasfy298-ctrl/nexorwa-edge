@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nexora Edge — Sales Consulting for High-Ticket Offers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-primary:#12151c;
+    --bg-primary-alt:#1b1f28;
+    --bg-secondary:#edeef0;
+    --text-on-dark:#f5f6f7;
+    --text-on-dark-muted:#9aa3ad;
+    --text-on-light:#14171c;
+    --text-on-light-muted:#565f6b;
+    --accent-teal:#17b8a6;
+    --accent-teal-dim:#0e8a7c;
+    --accent-gold:#c9a227;
+    --line-on-dark:rgba(245,246,247,0.14);
+    --line-on-light:rgba(20,23,28,0.12);
+    --font-display:'Space Grotesk', sans-serif;
+    --font-body:'Inter', sans-serif;
+    --font-mono:'JetBrains Mono', monospace;
+    --cut:16px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:var(--font-body);
+    background:var(--bg-primary);
+    color:var(--text-on-dark);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none;}
+  h1,h2,h3{font-family:var(--font-display);letter-spacing:-0.02em;}
+  .container{max-width:1120px;margin:0 auto;padding:0 28px;}
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:12.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--accent-teal);
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{content:"";width:22px;height:1px;background:var(--accent-teal);display:inline-block;}
+  :focus-visible{outline:2px solid var(--accent-teal);outline-offset:3px;}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:22px 28px;
+    background:linear-gradient(to bottom, rgba(18,21,28,0.92), rgba(18,21,28,0));
+    transition:background 0.3s ease, backdrop-filter 0.3s ease;
+  }
+  nav.scrolled{background:rgba(18,21,28,0.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-on-dark);}
+  .logo{font-family:var(--font-display);font-weight:700;font-size:19px;letter-spacing:-0.01em;}
+  .logo span{color:var(--accent-teal);}
+  .nav-links{display:flex;gap:34px;align-items:center;font-size:14.5px;font-weight:500;}
+  .nav-links a{opacity:0.82;transition:opacity 0.2s;position:relative;}
+  .nav-links a:hover{opacity:1;}
+  .nav-links a.btn-primary{opacity:1;}
+  .nav-toggle{display:none;background:none;border:none;color:var(--text-on-dark);font-size:24px;cursor:pointer;}
+
+  /* ---------- BUTTONS ---------- */
+  .btn-primary, .btn-ghost{
+    font-family:var(--font-body);font-weight:600;font-size:14.5px;
+    padding:13px 24px;display:inline-flex;align-items:center;gap:8px;
+    cursor:pointer;border:none;transition:transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+    clip-path:polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
+  }
+  .btn-primary{background:var(--accent-teal);color:#08201d;}
+  .btn-primary:hover{background:#1ed3bf;transform:translateY(-1px);}
+  .btn-ghost{background:transparent;color:var(--text-on-dark);border:1px solid var(--line-on-dark);}
+  .btn-ghost:hover{border-color:var(--accent-teal);color:var(--accent-teal);}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:100vh;display:flex;align-items:center;
+    padding:140px 28px 80px;position:relative;overflow:hidden;
+  }
+  .hero-grid{
+    max-width:1120px;margin:0 auto;width:100%;
+    display:grid;grid-template-columns:1.15fr 0.85fr;gap:40px;align-items:center;
+  }
+  .hero h1{
+    font-size:clamp(2.4rem, 5vw, 3.9rem);
+    font-weight:700;line-height:1.06;margin:22px 0 24px;
+  }
+  .hero h1 em{font-style:normal;color:var(--accent-teal);}
+  .hero-sub{font-size:17px;color:var(--text-on-dark-muted);max-width:480px;margin-bottom:36px;}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap;}
+  .hero-visual{position:relative;height:440px;display:flex;align-items:center;justify-content:center;}
+  .edge-svg{width:100%;height:100%;overflow:visible;}
+  .edge-main-line{
+    stroke:url(#edgeGrad); stroke-width:2.5; fill:none;
+    stroke-dasharray:900; stroke-dashoffset:900;
+    animation:draw 2.2s cubic-bezier(.65,0,.35,1) 0.4s forwards;
+  }
+  .edge-tick{
+    stroke:var(--text-on-dark-muted); stroke-width:1; opacity:0;
+    animation:fadeTick 0.4s ease forwards;
+  }
+  @keyframes draw{to{stroke-dashoffset:0;}}
+  @keyframes fadeTick{to{opacity:0.55;}}
+  .hero-tag{
+    position:absolute; font-family:var(--font-mono); font-size:11.5px;
+    color:var(--text-on-dark-muted); letter-spacing:0.04em;
+    padding:5px 10px; border:1px solid var(--line-on-dark); background:rgba(18,21,28,0.7);
+    opacity:0; animation:fadeTick 0.6s ease 2.2s forwards;
+  }
+  .hero-tag.t1{top:14%; left:6%;}
+  .hero-tag.t2{bottom:20%; right:2%;}
+
+  /* ---------- SECTION SHELLS ---------- */
+  .section{position:relative; padding:150px 28px; overflow:hidden;}
+  .section-inner{position:relative; z-index:2; max-width:1120px; margin:0 auto;}
+  .bg-dark::before{content:"";position:absolute;inset:-2px;background:var(--bg-primary-alt);z-index:0;
+    clip-path:polygon(0 5.5%, 100% 0%, 100% 94.5%, 0% 100%);}
+  .bg-light::before{content:"";position:absolute;inset:-2px;background:var(--bg-secondary);z-index:0;
+    clip-path:polygon(0 5.5%, 100% 0%, 100% 94.5%, 0% 100%);}
+  .bg-light{color:var(--text-on-light);}
+  .bg-light .eyebrow{color:var(--accent-teal-dim);}
+  .section h2{font-size:clamp(1.8rem,3.4vw,2.6rem); font-weight:700; margin:18px 0 20px; max-width:640px;}
+  .section-lede{font-size:16.5px; max-width:560px; margin-bottom:20px;}
+  .bg-dark .section-lede{color:var(--text-on-dark-muted);}
+  .bg-light .section-lede{color:var(--text-on-light-muted);}
+
+  .reveal{opacity:0; transform:translateY(22px); transition:opacity 0.7s ease, transform 0.7s ease;}
+  .reveal.visible{opacity:1; transform:translateY(0);}
+
+  /* ---------- PROBLEM NOTCHES ---------- */
+  .notch-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; margin-top:56px; background:var(--line-on-dark);}
+  .notch{background:var(--bg-primary-alt); padding:32px 24px; position:relative;}
+  .notch-num{font-family:var(--font-mono); font-size:12px; color:var(--accent-teal); display:block; margin-bottom:14px;}
+  .notch h3{font-family:var(--font-body); font-weight:600; font-size:16px; margin-bottom:8px;}
+  .notch p{font-size:14px; color:var(--text-on-dark-muted); line-height:1.55;}
+
+  /* ---------- APPROACH TENETS ---------- */
+  .tenet-row{display:grid; grid-template-columns:repeat(3,1fr); gap:36px; margin-top:50px;}
+  .tenet{border-top:2px solid var(--accent-gold); padding-top:18px;}
+  .tenet h3{font-size:19px; font-weight:600; margin-bottom:10px;}
+  .tenet p{font-size:14.5px; color:var(--text-on-light-muted);}
+
+  /* ---------- PROCESS ---------- */
+  .process-list{margin-top:56px; display:flex; flex-direction:column;}
+  .process-step{
+    display:grid; grid-template-columns:90px 1fr; gap:28px;
+    padding:32px 0; border-top:1px solid var(--line-on-dark); position:relative;
+  }
+  .process-step:last-child{border-bottom:1px solid var(--line-on-dark);}
+  .process-step-num{font-family:var(--font-mono); font-size:14px; color:var(--accent-teal); padding-top:4px;}
+  .process-step h3{font-size:20px; font-weight:600; margin-bottom:8px;}
+  .process-step p{font-size:15px; color:var(--text-on-dark-muted); max-width:520px;}
+  .process-step::after{
+    content:""; position:absolute; left:90px; top:0; width:16px; height:1px;
+    background:var(--accent-teal); transform:rotate(45deg); transform-origin:left;
+  }
+
+  /* ---------- SERVICES ---------- */
+  .service-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:2px; margin-top:52px; background:var(--line-on-light);}
+  .service-card{
+    background:var(--bg-secondary); padding:36px; 
+    clip-path:polygon(0 0, 100% 0, 100% calc(100% - 26px), calc(100% - 26px) 100%, 0 100%);
+    transition:background 0.25s ease;
+  }
+  .service-card:hover{background:#e2e4e8;}
+  .service-card .eyebrow{margin-bottom:16px;}
+  .service-card h3{font-size:20px; font-weight:600; margin-bottom:10px; position:relative; display:inline-block;}
+  .service-card h3::after{
+    content:""; position:absolute; left:0; bottom:-4px; width:0; height:2px; background:var(--accent-teal);
+    transition:width 0.25s ease;
+  }
+  .service-card:hover h3::after{width:100%;}
+  .service-card p{font-size:14.5px; color:var(--text-on-light-muted); line-height:1.6;}
+
+  /* ---------- PROOF STRIP ---------- */
+  .proof-strip{display:grid; grid-template-columns:repeat(3,1fr); gap:40px; margin-top:54px;}
+  .proof-item{border-left:2px solid var(--accent-gold); padding-left:20px;}
+  .proof-item .big{font-family:var(--font-display); font-size:28px; font-weight:700; color:var(--accent-gold); margin-bottom:6px; display:block;}
+  .proof-item p{font-size:14px; color:var(--text-on-dark-muted);}
+
+  /* ---------- CONTACT ---------- */
+  .contact-wrap{display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:start;}
+  .contact-form{display:flex; flex-direction:column; gap:16px;}
+  .contact-form input, .contact-form textarea{
+    background:var(--bg-primary); border:1px solid var(--line-on-dark); color:var(--text-on-dark);
+    padding:14px 16px; font-family:var(--font-body); font-size:14.5px; width:100%;
+  }
+  .contact-form input:focus, .contact-form textarea:focus{border-color:var(--accent-teal); outline:none;}
+  .contact-form textarea{min-height:110px; resize:vertical;}
+  .contact-form label{font-family:var(--font-mono); font-size:11.5px; letter-spacing:0.06em; text-transform:uppercase; color:var(--text-on-dark-muted); margin-bottom:-8px;}
+
+  footer{padding:36px 28px; border-top:1px solid var(--line-on-dark); font-size:13px; color:var(--text-on-dark-muted);}
+  .footer-row{max-width:1120px; margin:0 auto; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-visual{height:260px; order:-1;}
+    .notch-grid{grid-template-columns:repeat(2,1fr);}
+    .tenet-row{grid-template-columns:1fr; gap:28px;}
+    .proof-strip{grid-template-columns:1fr; gap:24px;}
+    .contact-wrap{grid-template-columns:1fr;}
+    .nav-links{
+      position:fixed; top:0; right:-100%; height:100vh; width:78%; max-width:320px;
+      background:var(--bg-primary-alt); flex-direction:column; justify-content:center; align-items:flex-start;
+      padding:40px; transition:right 0.35s ease; border-left:1px solid var(--line-on-dark);
+    }
+    .nav-links.open{right:0;}
+    .nav-toggle{display:block;}
+  }
+  @media (max-width:640px){
+    .notch-grid{grid-template-columns:1fr;}
+    .service-grid{grid-template-columns:1fr;}
+    .process-step{grid-template-columns:1fr; gap:10px;}
+    .process-step::after{display:none;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+    .edge-main-line{stroke-dashoffset:0;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<nav id="mainNav">
+  <a href="#" class="logo">NEXORA <span>EDGE</span></a>
+  <div class="nav-links" id="navLinks">
+    <a href="#approach">Approach</a>
+    <a href="#process">Process</a>
+    <a href="#services">Services</a>
+    <a href="#contact" class="btn-primary">Book a Call</a>
+  </div>
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+</nav>
+
+<header class="hero">
+  <div class="hero-grid">
+    <div>
+      <span class="eyebrow">Sales Consulting · High-Ticket Offers</span>
+      <h1>The close is a blade.<br>We help you <em>sharpen it.</em></h1>
+      <p class="hero-sub">Nexora Edge builds closing frameworks and objection-handling systems for coaches, consultants, and course creators selling high-ticket offers — so deals stop dying at the stall.</p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn-primary">Book a Strategy Call</a>
+        <a href="#process" class="btn-ghost">See the Process ↓</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <svg class="edge-svg" viewBox="0 0 320 440">
+        <defs>
+          <linearGradient id="edgeGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#0e8a7c"/>
+            <stop offset="100%" stop-color="#5ff0dd"/>
+          </linearGradient>
+        </defs>
+        <line class="edge-main-line" x1="20" y1="410" x2="300" y2="30"/>
+        <line class="edge-tick" x1="60" y1="380" x2="90" y2="405" style="animation-delay:1.0s"/>
+        <line class="edge-tick" x1="100" y1="330" x2="130" y2="355" style="animation-delay:1.15s"/>
+        <line class="edge-tick" x1="140" y1="280" x2="170" y2="305" style="animation-delay:1.3s"/>
+        <line class="edge-tick" x1="180" y1="230" x2="210" y2="255" style="animation-delay:1.45s"/>
+        <line class="edge-tick" x1="220" y1="180" x2="250" y2="205" style="animation-delay:1.6s"/>
+        <line class="edge-tick" x1="245" y1="120" x2="275" y2="145" style="animation-delay:1.75s"/>
+      </svg>
+      <span class="hero-tag t1">// close_rate: sharpening</span>
+      <span class="hero-tag t2">objection: reframed</span>
+    </div>
+  </div>
+</header>
+
+<section class="section bg-dark" id="problem">
+  <div class="section-inner reveal">
+    <span class="eyebrow">Where deals die</span>
+    <h2>Most high-ticket offers don't lose to competitors.</h2>
+    <p class="section-lede">They lose to hesitation — a stall you didn't have language for, an objection you answered but never resolved, a fear you tried to talk over instead of through.</p>
+    <div class="notch-grid">
+      <div class="notch"><span class="notch-num">01</span><h3>Procrastination</h3><p>"Let me think about it" — with no real plan to ever decide.</p></div>
+      <div class="notch"><span class="notch-num">02</span><h3>Price fear</h3><p>The value was never miscalculated — it was never reframed against the cost of staying stuck.</p></div>
+      <div class="notch"><span class="notch-num">03</span><h3>Trust</h3><p>Skepticism from being sold before, with no clear way to distinguish you.</p></div>
+      <div class="notch"><span class="notch-num">04</span><h3>Timing</h3><p>Waiting for a "right moment" that isn't tied to anything that will change.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-light" id="approach">
+  <div class="section-inner reveal">
+    <span class="eyebrow">The Nexora Edge approach</span>
+    <h2>Three tenets behind every framework we build.</h2>
+    <div class="tenet-row">
+      <div class="tenet">
+        <h3>Reframe, don't pressure</h3>
+        <p>We install language that turns a prospect's own hesitation into their reason to move — not tactics that push past it.</p>
+      </div>
+      <div class="tenet">
+        <h3>Systemize, don't improvise</h3>
+        <p>A repeatable framework beats a talented closer having a good day. We build the system so results don't depend on luck.</p>
+      </div>
+      <div class="tenet">
+        <h3>Install, don't inspire</h3>
+        <p>Scripts you can actually run on your next call, drilled until they're instinct — not a motivational deck that fades by Monday.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-dark" id="process">
+  <div class="section-inner reveal">
+    <span class="eyebrow">How we work together</span>
+    <h2>A four-step build, start to finish.</h2>
+    <div class="process-list">
+      <div class="process-step">
+        <div class="process-step-num">01</div>
+        <div><h3>Close Audit</h3><p>We review your current calls and pinpoint exactly where deals stall — the specific objection, the specific moment.</p></div>
+      </div>
+      <div class="process-step">
+        <div class="process-step-num">02</div>
+        <div><h3>Framework Build</h3><p>A closing framework mapped to your offer, your buyer, and the objections that actually show up on your calls.</p></div>
+      </div>
+      <div class="process-step">
+        <div class="process-step-num">03</div>
+        <div><h3>Install</h3><p>Script practice and live call coaching until the framework runs on instinct, not a script you're reading off.</p></div>
+      </div>
+      <div class="process-step">
+        <div class="process-step-num">04</div>
+        <div><h3>Track</h3><p>We track close rate and cash collected against the old baseline, so you know exactly what's working.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-light" id="services">
+  <div class="section-inner reveal">
+    <span class="eyebrow">What we build</span>
+    <h2>Consulting built around the close, not around theory.</h2>
+    <div class="service-grid">
+      <div class="service-card">
+        <span class="eyebrow">Framework</span>
+        <h3>Closing Framework Build</h3>
+        <p>A full closing framework built around your specific offer — opening, pain agitation, offer stack, objection handling, and ask.</p>
+      </div>
+      <div class="service-card">
+        <span class="eyebrow">Objections</span>
+        <h3>Objection Handling Installation</h3>
+        <p>Reframes for the objections that actually kill your deals — fear, price, timing, trust — installed as language you can run live.</p>
+      </div>
+      <div class="service-card">
+        <span class="eyebrow">Coaching</span>
+        <h3>Live Call Coaching</h3>
+        <p>Real-time feedback on real calls. We sit in, flag the exact moment a deal stalled, and correct it before the next one.</p>
+      </div>
+      <div class="service-card">
+        <span class="eyebrow">Teams</span>
+        <h3>Sales Team Training</h3>
+        <p>Bring your whole closing team onto one framework, so results stop depending on which rep picks up the call.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-dark" id="proof">
+  <div class="section-inner reveal">
+    <span class="eyebrow">Built for</span>
+    <h2>Coaches, consultants, and course creators selling $2K–$25K+ offers.</h2>
+    <div class="proof-strip">
+      <div class="proof-item"><span class="big">1:1</span><p>Every framework built around your actual offer and buyer — never a generic template.</p></div>
+      <div class="proof-item"><span class="big">4</span><p>Named objections most high-ticket closes stall on — each one gets its own reframe.</p></div>
+      <div class="proof-item"><span class="big">Live</span><p>Coaching happens on real calls, not hypotheticals — so the framework gets tested where it matters.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-dark" id="contact" style="padding-bottom:100px;">
+  <div class="section-inner reveal">
+    <span class="eyebrow">Get in touch</span>
+    <h2>Ready to sharpen your close?</h2>
+    <div class="contact-wrap">
+      <div>
+        <p class="section-lede">Tell us about your offer and where your calls are stalling. We'll come back with where the framework needs to go.</p>
+        <p class="section-lede" style="margin-top:28px;">Nexora Edge LLC<br>Pennsylvania</p>
+      </div>
+      <form class="contact-form" onsubmit="event.preventDefault(); this.querySelector('.btn-primary').textContent='Sent';">
+        <label for="name">Name</label>
+        <input id="name" type="text" placeholder="Your name" required>
+        <label for="email">Email</label>
+        <input id="email" type="email" placeholder="you@company.com" required>
+        <label for="offer">Your offer</label>
+        <input id="offer" type="text" placeholder="What do you sell, and at what price point?">
+        <label for="message">Where are calls stalling?</label>
+        <textarea id="message" placeholder="Tell us what's happening on your calls right now"></textarea>
+        <button type="submit" class="btn-primary" style="margin-top:8px;">Request a Strategy Call</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-row">
+    <span>© 2026 Nexora Edge LLC · Pennsylvania</span>
+    <span>Sales Consulting for High-Ticket Offers</span>
+  </div>
+</footer>
+
+<script>
+  // Nav scroll state
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Mobile nav toggle
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.15});
+  revealEls.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
